@@ -1,0 +1,17 @@
+# Danh sách tệp thay đổi so với starter-booking-app (bỏ qua node_modules, dist, server/data.db)
+
+# Nhóm 1 - Viết test giữ hành vi (commit trước refactor):
+ADDED:    tests/bookings.characterization.test.js
+
+# Nhóm 2 - Refactor tách phần lịch sang server/bookings.js (không sửa tệp test):
+ADDED:    server/bookings.js
+MODIFIED: server/index.js   (301 dòng -> 101 dòng; +3/-203)
+
+# Nhóm 3 - Tài liệu và bằng chứng nộp bài:
+ADDED:    answers.md
+ADDED:    ai-log.md
+ADDED:    evidence/tests-before-refactor.txt
+ADDED:    evidence/tests-after-refactor.txt
+ADDED:    evidence/smoke-test.txt
+ADDED:    evidence/changed-files.txt
+ADDED:    evidence/ui-huy-lich-don.jpg

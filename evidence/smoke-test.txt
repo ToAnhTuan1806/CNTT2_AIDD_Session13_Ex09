@@ -1,0 +1,20 @@
+# Kiểm thử luồng chính trên server sau refactor (http://localhost:5191, serving dist/ + API)
+# Lưu ý: Trình duyệt Chrome chưa bật remote debugging (DevToolsActivePort ENOENT) nên
+# chưa bấm UI trực tiếp qua browser subagent; đã kiểm tra qua HTTP thật và cần người dùng
+# tự mở web bấm kiểm tra lần cuối theo mục 4.4 (đặt, hủy 1 lịch, hủy chuỗi lặp).
+
+GET / -> 200, bytes=396
+POST single -> {"ok":true}
+POST series -> {"ok":true,"createdCount":3,"seriesId":"2b1ae89f-340f-4215-a919-b40d0031bbf6","dates":["2027-04-21","2027-04-28","2027-05-05"]}
+PATCH cancel single -> {"ok":true,"id":4,"status":"cancelled","cancelledIds":[4]}
+PATCH cancel following -> {"ok":true,"id":5,"status":"cancelled","cancelledIds":[5,6,7]}
+
+GET /api/bookings?owner=Nam (sau khi hủy):
+id title          date       startTime endTime status    seriesId
+-- -----          ----       --------- ------- ------    --------
+ 1 Họp nhóm tuần  2027-03-15 09:00     10:00   booked
+ 2 Demo cho khách 2027-03-16 14:00     15:30   booked
+ 4 Hop don test   2027-04-20 09:00     10:00   cancelled
+ 5 Hop chuoi test 2027-04-21 14:00     15:00   cancelled 2b1ae89f-340f-4215-a919-b40d0031bbf6
+ 6 Hop chuoi test 2027-04-28 14:00     15:00   cancelled 2b1ae89f-340f-4215-a919-b40d0031bbf6
+ 7 Hop chuoi test 2027-05-05 14:00     15:00   cancelled 2b1ae89f-340f-4215-a919-b40d0031bbf6
